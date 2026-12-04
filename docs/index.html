@@ -1,18 +1,14 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TrapCoin (TRAP)</title>
-<meta name="description" content="TrapCoin: criptovaluta minabile con il processore, lancio equo, nessun premine.">
+<meta name="description" content="TrapCoin: a CPU-mineable cryptocurrency. Fair launch, no premine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: notturno, da garage di miner, diretto e senza promesse
-   IDEA: una catena di blocchi che si accende uno dopo l'altro, come un registro di mining
-   PICTURE: catena isometrica di blocchi viola con l'ultimo che viene "trovato"
-   COLOUR and TYPE: notte viola #120f1c, viola TrapCoin #9e59ff, menta #40d9bf; Space Grotesk + Inter
-   LAYOUT: hero con catena a tutta larghezza, specifiche, tre passi, lancio equo, FAQ */
+/* TrapCoin site: dark violet #120f1c, TrapCoin violet #9e59ff, mint #40d9bf; Space Grotesk + Inter */
 :root{color-scheme:dark;--bg:#120f1c;--bg2:#1b1729;--ink:#efedf6;--mute:#a49fb8;--line:#2d2742;--trap:#9e59ff;--mint:#40d9bf}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -51,15 +47,15 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <nav>
   <a class="logo" href="#"><i>T</i>TrapCoin</a>
-  <div class="links"><a href="#specifiche">Specifiche</a><a href="#minare">Come minare</a><a href="#equo">Lancio equo</a><a href="#faq">FAQ</a><a href="https://github.com/duccio2001dm-design/trapcoin">GitHub</a></div>
+  <div class="links"><a href="#specs">Specs</a><a href="#mine">How to mine</a><a href="#fair">Fair launch</a><a href="#faq">FAQ</a><a href="https://github.com/duccio2001dm-design/trapcoin">GitHub</a></div>
 </nav>
 <header class="band hero"><div class="wrap">
   <div>
-    <h1>La moneta che si mina <b>con il computer di casa</b></h1>
-    <p>TrapCoin è una criptovaluta minabile con il processore grazie a RandomX. Nessun premine, nessuna vendita iniziale: ogni TRAP esistente è stato minato.</p>
-    <div class="cta"><a class="btn p" href="#minare">Inizia a minare</a><a class="btn s" href="https://github.com/duccio2001dm-design/trapcoin/raw/main/download/TrapCoin-Windows.zip">Scarica per Windows</a><a class="btn s" href="https://github.com/duccio2001dm-design/trapcoin">Codice sorgente</a></div>
+    <h1>The coin you mine <b>with your home computer</b></h1>
+    <p>TrapCoin is a cryptocurrency you mine with your CPU, thanks to RandomX. No premine, no ICO: every TRAP in existence was mined.</p>
+    <div class="cta"><a class="btn p" href="#mine">Start mining</a><a class="btn s" href="https://github.com/duccio2001dm-design/trapcoin/raw/main/download/TrapCoin-Windows.zip">Download for Windows</a><a class="btn s" href="https://github.com/duccio2001dm-design/trapcoin">Source code</a></div>
   </div>
-  <svg class="chain" viewBox="0 0 640 400" role="img" aria-label="Una catena di blocchi TrapCoin, l'ultimo appena trovato">
+  <svg class="chain" viewBox="0 0 640 400" role="img" aria-label="A chain of TrapCoin blocks, the last one just found">
     <defs>
       <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c49bff"/><stop offset="1" stop-color="#9e59ff"/></linearGradient>
       <linearGradient id="left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d36c9"/><stop offset="1" stop-color="#3d1d78"/></linearGradient>
@@ -86,7 +82,7 @@ nav .links a:hover{color:var(--ink)}
       <text x="0" y="6" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#0b2a25">T</text>
     </g>
     <g font-family="JetBrains Mono" font-size="13" fill="#a49fb8">
-      <text x="62" y="352">#1</text><text x="202" y="307">#2</text><text x="342" y="262">#3</text><text x="482" y="217" fill="#40d9bf">#4 trovato · +25 TRAP</text>
+      <text x="62" y="352">#1</text><text x="202" y="307">#2</text><text x="342" y="262">#3</text><text x="482" y="217" fill="#40d9bf">#4 found · +25 TRAP</text>
     </g>
   </svg>
 </div></header>
@@ -100,16 +96,16 @@ nav .links a:hover{color:var(--ink)}
 h2{font-size:clamp(28px,3.4vw,40px)}
 .lead{color:var(--mute);max-width:65ch;margin:12px 0 0}
 </style>
-<section class="band" id="specifiche"><div class="wrap">
-  <h2>Regole fisse, scritte nel codice</h2>
-  <p class="lead">Nessuno può cambiarle da solo: valgono per tutti i nodi della rete.</p>
+<section class="band" id="specs"><div class="wrap">
+  <h2>Fixed rules, written in code</h2>
+  <p class="lead">No one can change them alone: they apply to every node on the network.</p>
   <div class="specs">
-    <div class="spec"><span>Monete massime</span><b>25.000.000</b><small>TRAP, mai di più</small></div>
-    <div class="spec"><span>Tempo di blocco</span><b>5 minuti</b><small>difficoltà LWMA a ogni blocco</small></div>
-    <div class="spec"><span>Ricompensa</span><b>25 TRAP</b><small>dimezza ogni 500.000 blocchi</small></div>
-    <div class="spec"><span>Algoritmo</span><b>RandomX</b><small>processore, niente ASIC</small></div>
-    <div class="spec"><span>Premine</span><b>0 TRAP</b><small>ogni moneta è stata minata</small></div>
-    <div class="spec"><span>Indirizzi</span><b>trap1…</b><small>porte 41337 / 41340</small></div>
+    <div class="spec"><span>Max supply</span><b>25,000,000</b><small>TRAP, never more</small></div>
+    <div class="spec"><span>Block time</span><b>5 minutes</b><small>LWMA difficulty, every block</small></div>
+    <div class="spec"><span>Reward</span><b>25 TRAP</b><small>halves every 500,000 blocks</small></div>
+    <div class="spec"><span>Algorithm</span><b>RandomX</b><small>CPU, no ASICs</small></div>
+    <div class="spec"><span>Premine</span><b>0 TRAP</b><small>every coin was mined</small></div>
+    <div class="spec"><span>Addresses</span><b>trap1…</b><small>ports 41337 / 41340</small></div>
   </div>
 </div></section>
 
@@ -125,17 +121,14 @@ h2{font-size:clamp(28px,3.4vw,40px)}
 .copy{font:600 13px Inter,sans-serif;background:var(--line);color:var(--ink);border:0;border-radius:8px;padding:0 14px;min-height:34px;cursor:pointer}
 .copy:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 </style>
-<section class="band" id="minare" style="background:#0f0d18"><div class="wrap">
-  <h2>Come minare in tre passi</h2>
+<section class="band" id="mine" style="background:#0f0d18"><div class="wrap">
+  <h2>How to mine in three steps</h2>
   <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Scarica</h3><p><a href="https://github.com/duccio2001dm-design/trapcoin/raw/main/download/TrapCoin-Windows.zip">Windows</a> (con portafoglio grafico) · <a href="https://github.com/duccio2001dm-design/trapcoin/raw/main/download/TrapCoin-Linux.tar.gz">Linux</a> · <a href="https://github.com/duccio2001dm-design/trapcoin">codice per macOS</a></p></div>
-    <div class="step"><span class="n">2</span><h3>Avvia</h3><p>Su Windows estrai lo zip e fai doppio clic su <code>Start Mining.bat</code>. Il nodo si collega alla rete e crea il tuo portafoglio.</p></div>
-    <div class="step"><span class="n">3</span><h3>Mina</h3><p>Ogni blocco trovato vale 25 TRAP, spendibili dopo 100 blocchi. Su Linux:</p>
-      <div class="code"><div class="code-bar"><span>Terminale Linux</span><button class="copy" type="button" data-copy="cmd">Copia</button></div><pre><code id="cmd">./bin/trapcoind -datadir=./data -daemon
-./bin/trapcoin-cli -datadir=./data createwallet main
-ADDR=$(./bin/trapcoin-cli -datadir=./data getnewaddress)
-while true; do ./bin/trapcoin-cli -datadir=./data \
-  -rpcclienttimeout=0 generatetoaddress 1 $ADDR 100000000; done</code></pre></div></div>
+    <div class="step"><span class="n">1</span><h3>Download</h3><p><a href="https://github.com/duccio2001dm-design/trapcoin/raw/main/download/TrapCoin-Windows.zip">Windows</a> (with graphical wallet) · <a href="https://github.com/duccio2001dm-design/trapcoin/raw/main/download/TrapCoin-Linux.tar.gz">Linux</a> · <a href="https://github.com/duccio2001dm-design/trapcoin">macOS source</a></p></div>
+    <div class="step"><span class="n">2</span><h3>Start</h3><p>On Windows, unzip and double-click <code>Start Mining.bat</code>. The node connects to the network and creates your wallet.</p></div>
+    <div class="step"><span class="n">3</span><h3>Mine</h3><p>Every block you find pays 25 TRAP, spendable after 100 blocks. On Linux:</p>
+      <div class="code"><div class="code-bar"><span>Linux terminal</span><button class="copy" type="button" data-copy="cmd">Copy</button></div><pre><code id="cmd">tar xzf TrapCoin-Linux.tar.gz && cd TrapCoin
+./mine.sh</code></pre></div></div>
   </div>
 </div></section>
 
@@ -147,13 +140,13 @@ while true; do ./bin/trapcoin-cli -datadir=./data \
 .fair li b{display:block}
 .fair li span{color:var(--mute);font-size:15px}
 </style>
-<section class="band" id="equo"><div class="wrap fair">
-  <div><h2>Lancio equo, davvero</h2><p class="lead">Molte monete nuove nascono con milioni di unità già in tasca a chi le ha create. TrapCoin no: lo sviluppatore mina alle stesse condizioni di tutti.</p></div>
+<section class="band" id="fair"><div class="wrap fair">
+  <div><h2>A truly fair launch</h2><p class="lead">Many new coins launch with millions of units already in their creators' pockets. Not TrapCoin: the developer mines on the same terms as everyone else.</p></div>
   <ul>
-    <li><b>Nessun premine</b><span>Il blocco genesi non contiene monete spendibili.</span></li>
-    <li><b>Nessun blocco regalato al lancio</b><span>Il blocco 1 parte da una difficoltà realistica, non da quella minima.</span></li>
-    <li><b>Nessuna commissione per lo sviluppatore</b><span>Il 100% della ricompensa va a chi trova il blocco.</span></li>
-    <li><b>Codice aperto</b><span>Chiunque può controllare, compilare e modificare il software.</span></li>
+    <li><b>No premine</b><span>The genesis block contains no spendable coins.</span></li>
+    <li><b>No free blocks at launch</b><span>Block 1 starts at a realistic difficulty, not the minimum.</span></li>
+    <li><b>No developer fee</b><span>100% of the reward goes to whoever finds the block.</span></li>
+    <li><b>Open source</b><span>Anyone can audit, build and modify the software.</span></li>
   </ul>
 </div></section>
 
@@ -164,22 +157,22 @@ details p{color:var(--mute);margin:10px 0 0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 </style>
 <section class="band" id="faq" style="background:#0f0d18"><div class="wrap">
-  <h2>Domande frequenti</h2>
-  <details><summary>Serve un computer speciale?</summary><p>No. RandomX è pensato per i normali processori. Più core hai, più tentativi fai al secondo. Servono circa 2,5 GB di RAM liberi.</p></details>
-  <details><summary>Quanto si guadagna?</summary><p>Dipende da quanti altri stanno minando: la rete produce sempre 25 TRAP ogni 5 minuti in media, divisi tra tutti i miner in proporzione alla potenza. TrapCoin non ha un prezzo garantito.</p></details>
-  <details><summary>Perché le monete minate non sono subito spendibili?</summary><p>La ricompensa matura dopo 100 blocchi (circa 8 ore), per evitare problemi se un blocco viene scartato.</p></details>
-  <details><summary>Come mi collego alla rete?</summary><p>I programmi si collegano da soli al nodo pubblico <code>136.113.223.52:41337</code>. Puoi aggiungere altri nodi in <code>data/trapcoin.conf</code> con <code>addnode=IP:41337</code>.</p></details>
-  <details><summary>È un investimento?</summary><p>No. TrapCoin è un progetto sperimentale e amatoriale, senza promesse di valore. Mina per divertimento e per sostenere la rete.</p></details>
+  <h2>FAQ</h2>
+  <details><summary>Do I need special hardware?</summary><p>No. RandomX is designed for ordinary CPUs. More cores means more hashes per second. You need about 2.5 GB of free RAM.</p></details>
+  <details><summary>How much will I earn?</summary><p>Dipende da quanti altri stanno minando: la rete produce sempre 25 TRAP ogni 5 minutes in media, divisi tra tutti i miner in proporzione alla potenza. TrapCoin non ha un prezzo garantito.</p></details>
+  <details><summary>Why can't I spend mined coins right away?</summary><p>Rewards mature after 100 blocks (about 8 hours), to avoid problems if a block gets orphaned.</p></details>
+  <details><summary>How do I connect to the network?</summary><p>The software connects automatically to the public node <code>136.113.223.52:41337</code>. You can add more nodes in <code>data/trapcoin.conf</code> with <code>addnode=IP:41337</code>.</p></details>
+  <details><summary>Is it an investment?</summary><p>No. TrapCoin is an experimental hobby project with no promise of value. Mine for fun and to support the network.</p></details>
 </div></section>
-<footer class="band" style="padding-block:28px"><div class="wrap">TrapCoin · software libero con licenza MIT · progetto sperimentale, nessuna promessa di valore.</div></footer>
+<footer class="band" style="padding-block:28px"><div class="wrap">TrapCoin · free software under the MIT license · experimental project, no promise of value.</div></footer>
 
 <script>
 {
   for (const b of document.querySelectorAll('[data-copy]')) {
     b.addEventListener('click', async () => {
       const t = document.getElementById(b.dataset.copy).textContent;
-      try { await navigator.clipboard.writeText(t); b.textContent = 'Copiato'; } catch (e) { b.textContent = 'Seleziona e copia'; }
-      setTimeout(() => { b.textContent = 'Copia'; }, 1500);
+      try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select and copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1500);
     });
   }
 }
