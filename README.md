@@ -56,10 +56,11 @@ use `-minerfastmode=0` on machines with little RAM.
 
 ### Connecting to the network
 
-Add known nodes to `data/trapcoin.conf`:
+The packages already connect to the public seed node. To add it by hand,
+put this line in `data/trapcoin.conf`:
 
 ```
-addnode=<node-ip>:41337
+addnode=136.113.223.52:41337
 ```
 
 ## Building from source
