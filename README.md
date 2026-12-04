@@ -106,7 +106,7 @@ riservata allo sviluppatore. Ogni TRAP esistente è stato minato.
 - 25.000.000 TRAP massimi, un blocco ogni 5 minuti, 25 TRAP a blocco
 - halving ogni 500.000 blocchi (circa 4,75 anni)
 - mining RandomX: basta un normale computer, niente ASIC
-- programmi pronti per Windows (con portafoglio grafico) nella cartella 
+- programmi pronti per Windows (con portafoglio grafico) nella cartella `download`
 
 TrapCoin è un progetto sperimentale e amatoriale: non è un investimento e non
 c'è nessuna promessa di valore.
