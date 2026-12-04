@@ -3,8 +3,6 @@
 **A CPU-mineable, fair-launch cryptocurrency based on Bitcoin Core.**
 No premine, no ICO, no developer fee. Every TRAP in existence was mined.
 
-🇮🇹 [Leggi in italiano](#italiano)
-
 ## Specifications
 
 | | |
@@ -93,20 +91,3 @@ your own risk.
 ## License
 
 MIT, like Bitcoin Core (see `COPYING`). RandomX is BSD-3-Clause.
-
----
-
-<a name="italiano"></a>
-## Italiano
-
-TrapCoin è una criptovaluta minabile con il processore, basata su Bitcoin Core,
-con **lancio equo**: nessun premine, nessuna vendita iniziale, nessuna quota
-riservata allo sviluppatore. Ogni TRAP esistente è stato minato.
-
-- 25.000.000 TRAP massimi, un blocco ogni 5 minuti, 25 TRAP a blocco
-- halving ogni 500.000 blocchi (circa 4,75 anni)
-- mining RandomX: basta un normale computer, niente ASIC
-- programmi pronti per Windows (con portafoglio grafico) nella cartella `download`
-
-TrapCoin è un progetto sperimentale e amatoriale: non è un investimento e non
-c'è nessuna promessa di valore.
