@@ -35,17 +35,15 @@ macOS: build from source.
 Website: https://duccio2001dm-design.github.io/trapcoin
 
 **Windows** — unzip `TrapCoin-Windows.zip`, double-click
-`Avvia e mina TrapCoin.bat` (start & mine). `TrapWallet.exe` is a small
+`Start Mining.bat`. `TrapWallet.exe` is a small
 graphical wallet.
 
-**Linux**
+**Linux** (Ubuntu 24.04+)
 
 ```bash
 tar xzf TrapCoin-Linux.tar.gz && cd TrapCoin
-./bin/trapcoind -datadir=./data -daemon
-./bin/trapcoin-cli -datadir=./data createwallet main
-ADDR=$(./bin/trapcoin-cli -datadir=./data getnewaddress)
-while true; do ./bin/trapcoin-cli -datadir=./data -rpcclienttimeout=0 generatetoaddress 1 $ADDR 100000000; done
+./mine.sh      # starts the node and mines (Ctrl+C to stop mining)
+./stop.sh      # stops the node
 ```
 
 **macOS** — build from source (see below), then use the same commands.
