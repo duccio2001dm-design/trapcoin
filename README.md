@@ -29,8 +29,12 @@ No premine, no ICO, no developer fee. Every TRAP in existence was mined.
 
 ## Mining (quick start)
 
-Download the package for your system from the
-[Releases](../../releases) page.
+Download the package for your system:
+[Windows](download/TrapCoin-Windows.zip) ·
+[Linux](download/TrapCoin-Linux.tar.gz) (Ubuntu 24.04+) ·
+macOS: build from source.
+
+Website: https://duccio2001dm-design.github.io/trapcoin
 
 **Windows** — unzip `TrapCoin-Windows.zip`, double-click
 `Avvia e mina TrapCoin.bat` (start & mine). `TrapWallet.exe` is a small
@@ -102,7 +106,7 @@ riservata allo sviluppatore. Ogni TRAP esistente è stato minato.
 - 25.000.000 TRAP massimi, un blocco ogni 5 minuti, 25 TRAP a blocco
 - halving ogni 500.000 blocchi (circa 4,75 anni)
 - mining RandomX: basta un normale computer, niente ASIC
-- programmi pronti per Windows (con portafoglio grafico) nella pagina Releases
+- programmi pronti per Windows (con portafoglio grafico) nella cartella 
 
 TrapCoin è un progetto sperimentale e amatoriale: non è un investimento e non
 c'è nessuna promessa di valore.
