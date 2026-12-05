@@ -40,6 +40,7 @@ std::mutex g_dataset_mutex;
 randomx_dataset* g_dataset{nullptr};
 int g_dataset_version{0};
 bool g_dataset_failed{false};
+bool g_large_pages{false}; // dataset allocated with large pages
 
 // Local mining statistics
 std::atomic<uint64_t> g_total_hashes{0};
@@ -108,7 +109,18 @@ randomx_dataset* GetDataset(int threads, int version)
     if (g_dataset_failed) return nullptr;
     randomx_cache* cache = GetCache(version);
     randomx_dataset* ds = g_dataset;
-    if (!ds) ds = randomx_alloc_dataset(g_flags);
+    if (!ds) {
+        // Large pages make RandomX much faster (fewer TLB misses). On Windows they need the
+        // "Lock pages in memory" right (running XMRig once as administrator grants it).
+        ds = randomx_alloc_dataset(static_cast<randomx_flags>(g_flags | RANDOMX_FLAG_LARGE_PAGES));
+        if (ds) {
+            g_large_pages = true;
+            LogInfo("RandomX: dataset uses large pages\n");
+        } else {
+            LogInfo("RandomX: large pages not available, using normal pages (slower)\n");
+            ds = randomx_alloc_dataset(g_flags);
+        }
+    }
     if (!ds) {
         LogInfo("RandomX: could not allocate the 2 GiB dataset, mining in light mode\n");
         g_dataset_failed = true;
@@ -222,7 +234,9 @@ bool MineRandomX(CBlockHeader& header, const Consensus::Params& params, uint64_t
     std::atomic<int> vm_failures{0};
 
     auto worker = [&](int id) {
-        randomx_vm* vm = randomx_create_vm(vm_flags, ds ? nullptr : cache, ds);
+        randomx_vm* vm{nullptr};
+        if (ds && g_large_pages) vm = randomx_create_vm(static_cast<randomx_flags>(vm_flags | RANDOMX_FLAG_LARGE_PAGES), nullptr, ds);
+        if (!vm) vm = randomx_create_vm(vm_flags, ds ? nullptr : cache, ds);
         if (!vm) {
             ++vm_failures;
             return;
