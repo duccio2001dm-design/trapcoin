@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TrapCoin logo">
+  <defs>
+    <linearGradient id="trapcoin" x1="20%" y1="85%" x2="80%" y2="15%"><stop offset="0" stop-color="#9E59FF"/><stop offset="1" stop-color="#40D9BF"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="240" fill="#120F1C"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#40D9BF" stroke-width="10"/>
+  <!-- Bold T; the crossbar ends drop into pointed "snap jaws" -->
+  <path fill="url(#trapcoin)" d="M116 136H396V252L374 276L352 252V204H292V390H220V204H160V252L138 276L116 252Z"/>
+</svg>

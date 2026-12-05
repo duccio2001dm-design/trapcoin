@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TrapCoin (TRAP)</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRyYXBDb2luIGxvZ28iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0cmFwY29pbiIgeDE9IjIwJSIgeTE9Ijg1JSIgeDI9IjgwJSIgeTI9IjE1JSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUU1OUZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDBEOUJGIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNDAiIGZpbGw9IiMxMjBGMUMiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDBEOUJGIiBzdHJva2Utd2lkdGg9IjEwIi8+CiAgPCEtLSBCb2xkIFQ7IHRoZSBjcm9zc2JhciBlbmRzIGRyb3AgaW50byBwb2ludGVkICJzbmFwIGphd3MiIC0tPgogIDxwYXRoIGZpbGw9InVybCgjdHJhcGNvaW4pIiBkPSJNMTE2IDEzNkgzOTZWMjUyTDM3NCAyNzZMMzUyIDI1MlYyMDRIMjkyVjM5MEgyMjBWMjA0SDE2MFYyNTJMMTM4IDI3NkwxMTYgMjUyWiIvPgo8L3N2Zz4=">
+<meta property="og:image" content="https://duccio2001dm-design.github.io/trapcoin/img/trapcoin-512.png">
 <meta name="description" content="TrapCoin: a CPU-mineable cryptocurrency. Fair launch, no premine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -46,7 +48,15 @@ nav .links a:hover{color:var(--ink)}
 @keyframes glow{50%{filter:drop-shadow(0 0 18px #40d9bf)}}
 </style>
 <nav>
-  <a class="logo" href="#"><i>T</i>TrapCoin</a>
+  <a class="logo" href="#"><svg width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TrapCoin logo">
+  <defs>
+    <linearGradient id="tclogo" x1="20%" y1="85%" x2="80%" y2="15%"><stop offset="0" stop-color="#9E59FF"/><stop offset="1" stop-color="#40D9BF"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="240" fill="#120F1C"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#40D9BF" stroke-width="10"/>
+  <!-- Bold T; the crossbar ends drop into pointed "snap jaws" -->
+  <path fill="url(#tclogo)" d="M116 136H396V252L374 276L352 252V204H292V390H220V204H160V252L138 276L116 252Z"/>
+</svg>TrapCoin</a>
   <div class="links"><a href="#specs">Specs</a><a href="#mine">How to mine</a><a href="#fair">Fair launch</a><a href="#faq">FAQ</a><a href="http://136.113.223.52">Explorer</a><a href="https://discord.gg/32nfUyvaqU">Discord</a><a href="https://github.com/duccio2001dm-design/trapcoin">GitHub</a></div>
 </nav>
 <div style="background:#2a1b4d;color:#efedf6;text-align:center;padding:10px 16px;font-size:15px"><b>Mandatory update before 7 Dec 2026, 18:00 UTC:</b> RandomX v2 makes TrapCoin minable with XMRig. Download the new package below and restart your node.</div>

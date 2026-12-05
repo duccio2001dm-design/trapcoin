@@ -159,8 +159,16 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 14px}
 
 def page(title, body):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} · TrapCoin Explorer</title><style>{CSS}</style></head><body>
-<header><a class="logo" href="/"><i>T</i>TrapCoin Explorer</a>
+<title>{esc(title)} · TrapCoin Explorer</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRyYXBDb2luIGxvZ28iPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJ0cmFwY29pbiIgeDE9IjIwJSIgeTE9Ijg1JSIgeDI9IjgwJSIgeTI9IjE1JSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUU1OUZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDBEOUJGIi8+PC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNDAiIGZpbGw9IiMxMjBGMUMiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9IjIyMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDBEOUJGIiBzdHJva2Utd2lkdGg9IjEwIi8+CiAgPCEtLSBCb2xkIFQ7IHRoZSBjcm9zc2JhciBlbmRzIGRyb3AgaW50byBwb2ludGVkICJzbmFwIGphd3MiIC0tPgogIDxwYXRoIGZpbGw9InVybCgjdHJhcGNvaW4pIiBkPSJNMTE2IDEzNkgzOTZWMjUyTDM3NCAyNzZMMzUyIDI1MlYyMDRIMjkyVjM5MEgyMjBWMjA0SDE2MFYyNTJMMTM4IDI3NkwxMTYgMjUyWiIvPgo8L3N2Zz4="><style>{CSS}</style></head><body>
+<header><a class="logo" href="/"><svg width="30" height="30" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="TrapCoin logo">
+  <defs>
+    <linearGradient id="trapcoin" x1="20%" y1="85%" x2="80%" y2="15%"><stop offset="0" stop-color="#9E59FF"/><stop offset="1" stop-color="#40D9BF"/></linearGradient>
+  </defs>
+  <circle cx="256" cy="256" r="240" fill="#120F1C"/>
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#40D9BF" stroke-width="10"/>
+  <!-- Bold T; the crossbar ends drop into pointed "snap jaws" -->
+  <path fill="url(#trapcoin)" d="M116 136H396V252L374 276L352 252V204H292V390H220V204H160V252L138 276L116 252Z"/>
+</svg>TrapCoin Explorer</a>
 <form action="/search"><input name="q" placeholder="Block height, block hash, txid or trap1… address" aria-label="Search"><button>Search</button></form>
 <nav><a href="/">Blocks</a><a href="/pool">Pool</a><a href="https://duccio2001dm-design.github.io/trapcoin">Website</a></nav></header>
 <main>{body}</main><footer>TrapCoin · experimental project, no promise of value · data from the public seed node</footer></body></html>"""
