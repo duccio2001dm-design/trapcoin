@@ -468,6 +468,13 @@ static RPCMethod getmininginfo()
                         {RPCResult::Type::NUM, "difficulty", "The current difficulty"},
                         {RPCResult::Type::STR_HEX, "target", "The current target"},
                         {RPCResult::Type::NUM, "networkhashps", "The network hashes per second"},
+                        {RPCResult::Type::NUM, "localhashps", "TrapCoin: hashes per second of this node's built-in miner (last ~60 s)"},
+                        {RPCResult::Type::BOOL, "localmining", "TrapCoin: true if the built-in miner ran in the last 15 s"},
+                        {RPCResult::Type::NUM, "localthreads", "TrapCoin: threads used by the built-in miner"},
+                        {RPCResult::Type::NUM, "localblocksfound", "TrapCoin: blocks found by the built-in miner since the node started"},
+                        {RPCResult::Type::NUM, "localtotalhashes", "TrapCoin: hashes computed by the built-in miner since the node started"},
+                        {RPCResult::Type::NUM, "expectedblocktime", "TrapCoin: expected seconds for this node to find a block at the current hashrate (0 if not mining)"},
+                        {RPCResult::Type::NUM, "powversion", "TrapCoin: RandomX version used for the next block (2 = XMRig compatible)"},
                         {RPCResult::Type::NUM, "pooledtx", "The size of the mempool"},
                         {RPCResult::Type::STR_AMOUNT, "blockmintxfee", "Minimum feerate of packages selected for block inclusion in " + CURRENCY_UNIT + "/kvB"},
                         {RPCResult::Type::STR, "chain", "current network name (" LIST_CHAIN_NAMES ")"},
@@ -509,6 +516,24 @@ static RPCMethod getmininginfo()
     obj.pushKV("difficulty", GetDifficulty(tip));
     obj.pushKV("target", GetTarget(tip, chainman.GetConsensus().powLimit).GetHex());
     obj.pushKV("networkhashps",    getnetworkhashps().HandleRequest(request));
+    {
+        const LocalMiningStats st{GetLocalMiningStats()};
+        obj.pushKV("localhashps", st.hashps);
+        obj.pushKV("localmining", st.active);
+        obj.pushKV("localthreads", st.threads);
+        obj.pushKV("localblocksfound", st.blocks_found);
+        obj.pushKV("localtotalhashes", st.total_hashes);
+        double expected{0};
+        if (st.hashps > 0) {
+            // expected hashes per block = 2^256 / (target + 1)
+            const auto target{DeriveTarget(tip.nBits, chainman.GetConsensus().powLimit)};
+            if (target) expected = (arith_uint256{~arith_uint256{}} / (*target + 1)).getdouble() / st.hashps;
+        }
+        obj.pushKV("expectedblocktime", expected);
+        CBlockHeader next_header;
+        next_header.nTime = uint32_t(GetTime());
+        obj.pushKV("powversion", RandomXVersion(next_header, chainman.GetConsensus()));
+    }
     obj.pushKV("pooledtx", mempool.size());
     const auto mining_options{node::FlattenMiningOptions(node.mining_args)};
     obj.pushKV("blockmintxfee", ValueFromAmount(CHECK_NONFATAL(mining_options.block_min_fee_rate)->GetFeePerK()));
@@ -803,11 +828,7 @@ static RPCMethod getblocktemplate()
         throw JSONRPCError(RPC_INVALID_PARAMETER, "Invalid mode");
 
     if (!miner.isTestChain()) {
-        const CConnman& connman = EnsureConnman(node);
-        if (connman.GetNodeCount(ConnectionDirection::Both) == 0) {
-            throw JSONRPCError(RPC_CLIENT_NOT_CONNECTED, CLIENT_NAME " is not connected!");
-        }
-
+        // TrapCoin: a small network may have a pool/seed node with no peers; allow templates anyway.
         if (miner.isInitialBlockDownload()) {
             throw JSONRPCError(RPC_CLIENT_IN_INITIAL_DOWNLOAD, CLIENT_NAME " is in initial sync and waiting for blocks...");
         }

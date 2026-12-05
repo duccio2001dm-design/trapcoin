@@ -199,7 +199,7 @@ bool CheckProofOfWork(const CBlockHeader& header, const Consensus::Params& param
         LOCK(cache_mutex);
         if (auto it = cache.find(id); it != cache.end()) return it->second;
     }
-    const bool ok{CheckProofOfWorkImpl(GetRandomXHash(header), header.nBits, params)};
+    const bool ok{CheckProofOfWorkImpl(GetRandomXHash(header, params), header.nBits, params)};
     {
         LOCK(cache_mutex);
         if (cache.size() > 20000) cache.clear();

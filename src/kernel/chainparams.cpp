@@ -130,6 +130,7 @@ public:
         consensus.nPowTargetSpacing = 5 * 60; // TrapCoin: 5 minute blocks
         consensus.nLwmaAveragingWindow = 60;
         consensus.nPowInitialBits = 0x1e0b2f4f; // ~5 minuti a 5 kH/s: niente blocchi regalati al lancio
+        consensus.nRandomXv2Time = 1796666400; // 2026-12-07 18:00 UTC: XMRig-compatible RandomX
         consensus.nPowTargetTimespan = consensus.nLwmaAveragingWindow * consensus.nPowTargetSpacing;
         consensus.fPowAllowMinDifficultyBlocks = false;
         consensus.enforce_BIP94 = false;
@@ -583,6 +584,7 @@ public:
 
         ApplyDeploymentOptions(opts.dep_opts);
 
+        consensus.nRandomXv2Time = 1796385601; // v2 right after genesis
         genesis = CreateTrapCoinGenesisBlock(1796385600, 0, 0x207fffff, 1, 25 * COIN);
         consensus.hashGenesisBlock = genesis.GetHash();
         assert(consensus.hashGenesisBlock == uint256{"36904871c778bbb68c6aa17d2c84b321b0fd4b8ff59760290511758fb52c55c0"});

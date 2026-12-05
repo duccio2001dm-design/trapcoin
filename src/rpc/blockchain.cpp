@@ -4,6 +4,7 @@
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
 #include <rpc/blockchain.h>
+#include <randomx_pow.h>
 #include <rpc/register.h> // IWYU pragma: associated
 
 #include <arith_uint256.h>
@@ -282,6 +283,41 @@ UniValue blockToJSON(BlockManager& blockman, const CBlock& block, const CBlockIn
     result.pushKV("tx", std::move(txs));
 
     return result;
+}
+
+static RPCMethod getblockpowhash()
+{
+    return RPCMethod{
+        "getblockpowhash",
+        "TrapCoin: returns the RandomX proof-of-work hash of a block header and the RandomX version used.\n",
+                {
+                    {"blockhash", RPCArg::Type::STR_HEX, RPCArg::Optional::NO, "The block hash"},
+                },
+                RPCResult{
+                    RPCResult::Type::OBJ, "", "",
+                    {
+                        {RPCResult::Type::STR_HEX, "powhash", "RandomX hash (same byte order as XMRig's result)"},
+                        {RPCResult::Type::NUM, "powversion", "RandomX version (1 or 2)"},
+                    }},
+                RPCExamples{HelpExampleCli("getblockpowhash", "\"hash\"")},
+        [](const RPCMethod& self, const JSONRPCRequest& request) -> UniValue
+{
+    const uint256 hash(ParseHashV(request.params[0], "blockhash"));
+    ChainstateManager& chainman = EnsureAnyChainman(request.context);
+    CBlockHeader header;
+    {
+        LOCK(cs_main);
+        const CBlockIndex* index = chainman.m_blockman.LookupBlockIndex(hash);
+        if (!index) throw JSONRPCError(RPC_INVALID_ADDRESS_OR_KEY, "Block not found");
+        header = index->GetBlockHeader();
+    }
+    const uint256 pow{GetRandomXHash(header, chainman.GetConsensus())};
+    UniValue obj(UniValue::VOBJ);
+    obj.pushKV("powhash", HexStr(pow));
+    obj.pushKV("powversion", RandomXVersion(header, chainman.GetConsensus()));
+    return obj;
+},
+    };
 }
 
 static RPCMethod getblockcount()
@@ -3676,6 +3712,7 @@ void RegisterBlockchainRPCCommands(CRPCTable& t)
         {"blockchain", &getblockfrompeer},
         {"blockchain", &getblockhash},
         {"blockchain", &getblockheader},
+        {"blockchain", &getblockpowhash},
         {"blockchain", &getchaintips},
         {"blockchain", &getdifficulty},
         {"blockchain", &getdeploymentinfo},

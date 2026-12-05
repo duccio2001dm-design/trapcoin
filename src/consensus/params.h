@@ -127,6 +127,8 @@ struct Params {
     int64_t nLwmaAveragingWindow{60};
     /** TrapCoin: difficulty of block 1 (0 = powLimit) */
     uint32_t nPowInitialBits{0};
+    /** TrapCoin: headers with nTime >= this use RandomX v2 (32-byte key, nonce at byte 39, XMRig compatible) */
+    int64_t nRandomXv2Time{0};
     std::chrono::seconds PowTargetSpacing() const
     {
         return std::chrono::seconds{nPowTargetSpacing};

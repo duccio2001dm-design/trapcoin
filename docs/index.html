@@ -47,8 +47,9 @@ nav .links a:hover{color:var(--ink)}
 </style>
 <nav>
   <a class="logo" href="#"><i>T</i>TrapCoin</a>
-  <div class="links"><a href="#specs">Specs</a><a href="#mine">How to mine</a><a href="#fair">Fair launch</a><a href="#faq">FAQ</a><a href="https://github.com/duccio2001dm-design/trapcoin">GitHub</a></div>
+  <div class="links"><a href="#specs">Specs</a><a href="#mine">How to mine</a><a href="#fair">Fair launch</a><a href="#faq">FAQ</a><a href="http://136.113.223.52">Explorer</a><a href="https://discord.gg/32nfUyvaqU">Discord</a><a href="https://github.com/duccio2001dm-design/trapcoin">GitHub</a></div>
 </nav>
+<div style="background:#2a1b4d;color:#efedf6;text-align:center;padding:10px 16px;font-size:15px"><b>Mandatory update before 7 Dec 2026, 18:00 UTC:</b> RandomX v2 makes TrapCoin minable with XMRig. Download the new package below and restart your node.</div>
 <header class="band hero"><div class="wrap">
   <div>
     <h1>The coin you mine <b>with your home computer</b></h1>
@@ -162,6 +163,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
   <details><summary>How much will I earn?</summary><p>It depends on how many others are mining: the network always produces 25 TRAP every 5 minutes on average, split among miners in proportion to their hashrate. TrapCoin has no guaranteed price.</p></details>
   <details><summary>Why can't I spend mined coins right away?</summary><p>Rewards mature after 100 blocks (about 8 hours), to avoid problems if a block gets orphaned.</p></details>
   <details><summary>How do I connect to the network?</summary><p>The software connects automatically to the public node <code>136.113.223.52:41337</code>. You can add more nodes in <code>data/trapcoin.conf</code> with <code>addnode=IP:41337</code>.</p></details>
+  <details><summary>Can I mine with XMRig?</summary><p>Yes, from 7 Dec 2026 18:00 UTC. Use the non-custodial public pool: <code>xmrig -o 136.113.223.52:3333 -u YOUR_TRAP_ADDRESS -p x -a rx/0</code>. When you find a block, the full reward goes straight to your address. Pool stats are on the <a href="http://136.113.223.52/pool">explorer</a>.</p></details>
+  <details><summary>How do I see my hashrate?</summary><p>TrapWallet shows it under the Mine button. Otherwise run <code>Mining Stats.bat</code> on Windows or <code>./stats.sh</code> on Linux.</p></details>
+  <details><summary>Where can I talk with other miners?</summary><p>Join the <a href="https://discord.gg/32nfUyvaqU">TrapCoin Discord</a>.</p></details>
   <details><summary>Is it an investment?</summary><p>No. TrapCoin is an experimental hobby project with no promise of value. Mine for fun and to support the network.</p></details>
 </div></section>
 <footer class="band" style="padding-block:28px"><div class="wrap">TrapCoin · free software under the MIT license · experimental project, no promise of value.</div></footer>

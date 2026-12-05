@@ -3,13 +3,21 @@
 **A CPU-mineable, fair-launch cryptocurrency based on Bitcoin Core.**
 No premine, no ICO, no developer fee. Every TRAP in existence was mined.
 
+Website: https://duccio2001dm-design.github.io/trapcoin ·
+Explorer: http://136.113.223.52 ·
+Discord: https://discord.gg/32nfUyvaqU
+
+> **Mandatory update before 2026-12-07 18:00 UTC.** From that time blocks use
+> RandomX v2 (XMRig compatible). Older versions will stop following the chain.
+> Download the new package below and restart your node.
+
 ## Specifications
 
 | | |
 |---|---|
 | Ticker | TRAP |
 | Codebase | Bitcoin Core 32.1 |
-| Proof of work | RandomX (CPU friendly, ASIC resistant) |
+| Proof of work | RandomX `rx/0` (CPU friendly, ASIC resistant), XMRig compatible from 2026-12-07 18:00 UTC |
 | Max supply | 25,000,000 TRAP |
 | Block time | 5 minutes |
 | Block reward | 25 TRAP, halving every 500,000 blocks (~4.75 years) |
@@ -32,8 +40,6 @@ Download the package for your system:
 [Linux](download/TrapCoin-Linux.tar.gz) (Ubuntu 24.04+) ·
 macOS: build from source.
 
-Website: https://duccio2001dm-design.github.io/trapcoin
-
 **Windows** — unzip `TrapCoin-Windows.zip`, double-click
 `Start Mining.bat`. `TrapWallet.exe` is a small
 graphical wallet.
@@ -51,6 +57,34 @@ tar xzf TrapCoin-Linux.tar.gz && cd TrapCoin
 Mining uses all CPU cores by default; set `-minerthreads=N` to change it.
 The first run builds the 2 GiB RandomX dataset (a few seconds);
 use `-minerfastmode=0` on machines with little RAM.
+
+**Your hashrate**: TrapWallet shows it under the Mine button. Without the
+wallet, run `Mining Stats.bat` (Windows) or `./stats.sh` (Linux), or
+`trapcoin-cli getmininginfo` (`localhashps`, `localblocksfound`,
+`expectedblocktime`).
+
+**Antivirus warnings**: Windows Defender and other antivirus programs often
+flag any crypto miner as "potentially unwanted". The packages are built from
+this repository; compare the SHA256 checksums in `download/SHA256SUMS.txt`.
+
+### Mining with XMRig (from 2026-12-07 18:00 UTC)
+
+TrapCoin v2 blocks can be mined with [XMRig](https://github.com/xmrig/xmrig)
+(algorithm `rx/0`), the fastest RandomX miner. Use the public pool:
+
+```
+xmrig -o 136.113.223.52:3333 -u YOUR_TRAP_ADDRESS -p x -a rx/0
+```
+
+The pool is **non-custodial**: each miner gets block templates that pay the
+whole reward directly to their own address, so the pool never holds coins
+and takes no fee (solo mining, with the pool only building templates).
+Get an address from TrapWallet (Receive tab) or
+`trapcoin-cli -rpcwallet=main getnewaddress`. Pool stats: http://136.113.223.52/pool
+
+You can also run your own pool next to your node:
+`python3 deploy/trapcoin-stratum.py --rpc-cookie data/.cookie`
+then point XMRig at `127.0.0.1:3333`.
 
 ### Connecting to the network
 
@@ -75,10 +109,15 @@ Binaries: `build/bin/trapcoind`, `trapcoin-cli`, `trapcoin-tx`, `trapcoin-util`.
 
 ### What changed from Bitcoin Core
 
-- `src/randomx_pow.cpp` — RandomX proof of work and multi-threaded miner
+- `src/randomx_pow.cpp` — RandomX proof of work, multi-threaded miner, local hashrate stats.
+  v2 (from `nRandomXv2Time`): key = SHA256("TrapCoin RandomX PoW key v2"),
+  hashing blob = header bytes 0..38, nonce, header bytes 39..75 (nonce at
+  offset 39, like Monero/XMRig)
 - `src/pow.cpp` — LWMA difficulty algorithm
 - `src/kernel/chainparams.cpp` — chain parameters and genesis block
-- `src/rpc/mining.cpp` — `generatetoaddress` uses the RandomX miner
+- `src/rpc/mining.cpp` — `generatetoaddress` uses the RandomX miner; `getmininginfo` reports local hashrate
+- `src/rpc/blockchain.cpp` — `getblockpowhash`
+- `deploy/` — seed node setup, block explorer, XMRig stratum pool
 - branding (binaries, data directory, `trapcoin.conf`, ports)
 
 ## Disclaimer
