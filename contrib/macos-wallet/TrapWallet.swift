@@ -1,5 +1,5 @@
-// TrapWallet - portafoglio leggero per TrapCoin (TRAP)
-// Parla con il nodo trapcoind locale tramite RPC.
+// TrapWallet - lightweight wallet for TrapCoin (TRAP)
+// Talks to the local trapcoind node over RPC.
 
 import SwiftUI
 import AppKit
@@ -9,19 +9,27 @@ import CoreImage.CIFilterBuiltins
 // MARK: - Percorsi e configurazione
 
 enum Paths {
-    /// Cartella TrapCoin: quella che contiene l'app, altrimenti ~/Claude/TrapCoin
-    static let root: URL = {
-        let appParent = Bundle.main.bundleURL.deletingLastPathComponent()
-        if FileManager.default.fileExists(atPath: appParent.appendingPathComponent("bin/trapcoind").path) {
-            return appParent
-        }
-        return FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Claude/TrapCoin")
-    }()
-    static var data: URL { root.appendingPathComponent("data") }
-    static var daemon: URL { root.appendingPathComponent("bin/trapcoind") }
+    static let fm = FileManager.default
+    static let resources = Bundle.main.resourceURL ?? Bundle.main.bundleURL
+    /// Developer layout: bin/trapcoind next to the app (data/ in the same folder).
+    static let besideApp = Bundle.main.bundleURL.deletingLastPathComponent()
+    static let portable = fm.fileExists(atPath: besideApp.appendingPathComponent("bin/trapcoind").path)
+    /// Release layout: node inside the app, data in ~/Library/Application Support/TrapCoin
+    /// (works wherever the app is, even when macOS translocates a downloaded app).
+    static var root: URL {
+        portable ? besideApp
+                 : fm.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/TrapCoin")
+    }
+    static var data: URL { portable ? root.appendingPathComponent("data") : root }
+    static var daemon: URL {
+        portable ? besideApp.appendingPathComponent("bin/trapcoind") : resources.appendingPathComponent("bin/trapcoind")
+    }
+    static var bundledConf: URL {
+        portable ? besideApp.appendingPathComponent("trapcoin.conf") : resources.appendingPathComponent("trapcoin.conf")
+    }
     static var conf: URL { data.appendingPathComponent("trapcoin.conf") }
     static var cookie: URL { data.appendingPathComponent(".cookie") }
-    static var addressFile: URL { root.appendingPathComponent("mining-address.txt") }
+    static var addressFile: URL { data.appendingPathComponent("mining-address.txt") }
 
     static var rpcPort: Int {
         guard let text = try? String(contentsOf: conf, encoding: .utf8) else { return 41340 }
@@ -136,7 +144,10 @@ final class Wallet: ObservableObject {
             inMaturazione = mine["immature"] as? Double ?? 0
         } catch {
             // Il wallet potrebbe non essere ancora caricato
-            _ = try? await RPC.call("loadwallet", [RPC.walletName, true])
+            // Wallet not loaded yet: load it, or create it on the very first run
+            if (try? await RPC.call("loadwallet", [RPC.walletName, true])) == nil {
+                _ = try? await RPC.call("createwallet", [RPC.walletName, false, false, "", false, true, true])
+            }
         }
         if indirizzo.isEmpty { await caricaIndirizzo() }
         if let list = try? await RPC.call("listtransactions", ["*", 50], wallet: true) as? [[String: Any]] {
@@ -174,7 +185,7 @@ final class Wallet: ObservableObject {
         // First run from a fresh download: create data/ and copy the public-network config
         let fm = FileManager.default
         try? fm.createDirectory(at: Paths.data, withIntermediateDirectories: true)
-        let bundled = Paths.root.appendingPathComponent("trapcoin.conf")
+        let bundled = Paths.bundledConf
         if !fm.fileExists(atPath: Paths.conf.path) && fm.fileExists(atPath: bundled.path) {
             try? fm.copyItem(at: bundled, to: Paths.conf)
         }
