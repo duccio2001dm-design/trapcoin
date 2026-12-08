@@ -38,7 +38,7 @@ Discord: https://discord.gg/32nfUyvaqU
 Download the package for your system:
 [Windows](download/TrapCoin-Windows.zip) ·
 [Linux](download/TrapCoin-Linux.tar.gz) (Ubuntu 24.04+) ·
-macOS: build from source.
+[macOS](download/TrapCoin-macOS.zip) (Apple Silicon, macOS 13+).
 
 **Windows** — unzip `TrapCoin-Windows.zip`, double-click
 `Start Mining.bat`. `TrapWallet.exe` is a small
@@ -52,7 +52,13 @@ tar xzf TrapCoin-Linux.tar.gz && cd TrapCoin
 ./stop.sh      # stops the node
 ```
 
-**macOS** — build from source (see below), then use the same commands.
+**macOS** (Apple Silicon M1/M2/M3/M4, macOS 13+) — unzip `TrapCoin-macOS.zip`,
+then **right-click `TrapWallet.app` > Open > Open** the first time (the app is
+not notarized by Apple, so a plain double-click is blocked once). In TrapWallet:
+*Start node*, then *Mine*. If macOS still refuses, run once in Terminal:
+`xattr -dr com.apple.quarantine ~/Downloads/TrapCoin`.
+`Start Mining.command` / `Stop TrapCoin.command` are the command-line
+alternative. Intel Macs: build from source (see below).
 
 Mining uses all CPU cores by default; set `-minerthreads=N` to change it.
 The first run builds the 2 GiB RandomX dataset (a few seconds);
